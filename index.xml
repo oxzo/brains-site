@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+      <title>synapse</title>
+      <link>https://oxzo.github.io/brains-site</link>
+      <description>Last 10 notes on synapse</description>
+      <generator>Quartz -- quartz.jzhao.xyz</generator>
+      <item>
+    <title>Wine, Proton, and Gaming on Linux</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-1</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-1</guid>
+    <description>Wine is not an emulator — it reimplements the Windows API at the syscall level, translating Win32 calls (CreateFile, Direct3D) through DLL replacements down to Linux syscalls ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Wine, Proton, and Gaming on Linux</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-2</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-2</guid>
+    <description>Anti-cheat is the biggest remaining barrier for Linux gaming. EasyAntiCheat and BattlEye work when developers opt in, but kernel-level anti-cheat like Riot’s Vanguard does not work on Linux — which is why there’s no Valorant on Linux.</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Wine, Proton, and Gaming on Linux</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-3</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-3</guid>
+    <description>Each Wine prefix is an isolated virtual Windows installation — its own C:\ drive, registry, and DLLs — and is just a directory on your filesystem, so you can manage game files (like WoW ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Wine, Proton, and Gaming on Linux</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-4</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-4</guid>
+    <description>Gamescope is the better route to FSR upscaling than WINE_FULLSCREEN_FSR=1, which requires true fullscreen. Gamescope wraps any game — windowed included — in its own micro-compositor, and also gives a frame limiter and independent resolution control.</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Wine, Proton, and Gaming on Linux</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-5</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/wine-proton-gaming-linux-claim-5</guid>
+    <description>Shader compilation stutter is expected on first encounter, not a misconfiguration: DXVK compiles shaders as it meets them and writes a .dxvk-cache beside the game ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Mature Design Systems — Comparative Survey</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-1</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-1</guid>
+    <description>Each mature design system is optimized for a different failure mode, which is why “pick the best one” is the wrong framing. Read Material, Polaris, GOV.UK, Carbon, Primer, and Spectrum as examples of what fits a given operational mandate.</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Mature Design Systems — Comparative Survey</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-2</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-2</guid>
+    <description>GOV.UK’s identity is uncompromising progressive enhancement — components work perfectly without JavaScript, then JS layers on non-essential enhancements — because citizens ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Mature Design Systems — Comparative Survey</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-3</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-3</guid>
+    <description>Borrowing a design system’s surface without understanding the constraint that shaped it is how cargo-cult design systems get built. M3’s dynamic color, GOV.UK’s no-JS fallback, and Primer’s annotation toolkit are rational consequences of their audience and distribution model.</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Mature Design Systems — Comparative Survey</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-4</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-4</guid>
+    <description>IBM Carbon’s deliberate architectural bet is multi-framework parity — shipping first-party React, Angular, and Web Component implementations (plus Vue and Svelte, which have ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item><item>
+    <title>Mature Design Systems — Comparative Survey</title>
+    <link>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-5</link>
+    <guid>https://oxzo.github.io/brains-site/snippets/tech/mature-design-systems-survey-claim-5</guid>
+    <description>Adobe Spectrum 2 treats the token system as a shared API across C++, React, and Web Components — the decoupling that lets one color change propagate from Photoshop’s pixel-perfect ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:49:45 GMT</pubDate>
+  </item>
+    </channel>
+  </rss>
