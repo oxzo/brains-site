@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>Prototyping with AI · second-brain</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains Mono:wght@400;500&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="synapse"/><meta property="og:title" content="Prototyping with AI · second-brain"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Prototyping with AI · second-brain"/><meta name="twitter:description" content="Prototyping with AI A prototype is a partial version of a product, system or process that lets you try an idea while you can still change your mind. If a save times out, a clickable mockup can show whether someone knows what to do next."/><meta property="og:description" content="Prototyping with AI A prototype is a partial version of a product, system or process that lets you try an idea while you can still change your mind. If a save times out, a clickable mockup can show whether someone knows what to do next."/><meta property="og:image:alt" content="Prototyping with AI A prototype is a partial version of a product, system or process that lets you try an idea while you can still change your mind. If a save times out, a clickable mockup can show whether someone knows what to do next."/><meta property="twitter:domain" content="oxzo.github.io/brains-site"/><meta property="og:url" content="https://oxzo.github.io/brains-site/ai/2026-12-18-prototyping-with-ai"/><meta property="twitter:url" content="https://oxzo.github.io/brains-site/ai/2026-12-18-prototyping-with-ai"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="Prototyping with AI A prototype is a partial version of a product, system or process that lets you try an idea while you can still change your mind. If a save times out, a clickable mockup can show whether someone knows what to do next."/><meta name="generator" content="Quartz"/><link href="../index.d28573c7.css" rel="stylesheet" type="text/css" spa-preserve/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  padding: 2rem;
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL2hvbWUvcnVubmVyL3dvcmsvYnJhaW5zL2JyYWlucy9zaXRlL3F1YXJ0ei9jb21wb25lbnRzL3N0eWxlcyIsInNvdXJjZXMiOlsibWVybWFpZC5pbmxpbmUuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTs7O0FBS0Y7RUFDRTtFQUNBOzs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTs7QUFHRjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwYWRkaW5nOiAycmVtO1xuICAgICAgcG9zaXRpb246IHJlbGF0aXZlO1xuICAgICAgdHJhbnNmb3JtLW9yaWdpbjogMCAwO1xuICAgICAgdHJhbnNpdGlvbjogdHJhbnNmb3JtIDAuMXMgZWFzZTtcbiAgICAgIG92ZXJmbG93OiB2aXNpYmxlO1xuICAgICAgbWluLWhlaWdodDogMjAwcHg7XG4gICAgICBtaW4td2lkdGg6IDIwMHB4O1xuXG4gICAgICBwcmUge1xuICAgICAgICBtYXJnaW46IDA7XG4gICAgICAgIGJvcmRlcjogbm9uZTtcbiAgICAgIH1cblxuICAgICAgc3ZnIHtcbiAgICAgICAgbWF4LXdpZHRoOiBub25lO1xuICAgICAgICBoZWlnaHQ6IGF1dG87XG4gICAgICB9XG4gICAgfVxuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRyb2xzIHtcbiAgICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICAgIGJvdHRvbTogMjBweDtcbiAgICAgIHJpZ2h0OiAyMHB4O1xuICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgIGdhcDogOHB4O1xuICAgICAgcGFkZGluZzogOHB4O1xuICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDRweCByZ2JhKDAsIDAsIDAsIDAuMSk7XG4gICAgICB6LWluZGV4OiAyO1xuXG4gICAgICAubWVybWFpZC1jb250cm9sLWJ1dHRvbiB7XG4gICAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgICAgICB3aWR0aDogMzJweDtcbiAgICAgICAgaGVpZ2h0OiAzMnB4O1xuICAgICAgICBwYWRkaW5nOiAwO1xuICAgICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICAgIGNvbG9yOiB2YXIoLS1kYXJrKTtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgICAgIGZvbnQtc2l6ZTogMTZweDtcbiAgICAgICAgZm9udC1mYW1pbHk6IHZhcigtLWJvZHlGb250KTtcbiAgICAgICAgdHJhbnNpdGlvbjogYWxsIDAuMnMgZWFzZTtcblxuICAgICAgICAmOmhvdmVyIHtcbiAgICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICB9XG5cbiAgICAgICAgJjphY3RpdmUge1xuICAgICAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgxcHgpO1xuICAgICAgICB9XG5cbiAgICAgICAgLy8gU3R5bGUgdGhlIHJlc2V0IGJ1dHRvbiBkaWZmZXJlbnRseVxuICAgICAgICAmOm50aC1jaGlsZCgyKSB7XG4gICAgICAgICAgd2lkdGg6IGF1dG87XG4gICAgICAgICAgcGFkZGluZzogMCAxMnB4O1xuICAgICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgfVxuICAgICAgfVxuICAgIH1cbiAgfVxufVxuIl19 */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" spa-preserve/><script src="../prescript.be9697b4.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch("../static/contentIndex.7b1cece7.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://oxzo.github.io/brains-site/index.xml"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://oxzo.github.io/brains-site/ai/2026-12-18-prototyping-with-ai-og-image.webp"/><meta property="og:image:url" content="https://oxzo.github.io/brains-site/ai/2026-12-18-prototyping-with-ai-og-image.webp"/><meta name="twitter:image" content="https://oxzo.github.io/brains-site/ai/2026-12-18-prototyping-with-ai-og-image.webp"/><meta property="og:image:type" content="image/.webp"/></head><body data-slug="ai/2026-12-18-prototyping-with-ai"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">synapse</a></h2><div class="spacer mobile-only"></div><div style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><p>Search</p><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something" placeholder="Search for something"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-content"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="explorer-content" aria-expanded="false"><ul class="explorer-ul overflow" id="yzmusj"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../ai/">AI — Index</a></div></nav><h1 class="article-title">Prototyping with AI</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-21T00:00:00.000Z">Dec 21, 2026</time><span>18 min read</span></p><ul class="tags"><li><a href="../tags/ai" class="internal tag-link">ai</a></li><li><a href="../tags/prototyping" class="internal tag-link">prototyping</a></li><li><a href="../tags/sdlc" class="internal tag-link">sdlc</a></li><li><a href="../tags/dev-workflow" class="internal tag-link">dev-workflow</a></li><li><a href="../tags/time-sensitive" class="internal tag-link">time-sensitive</a></li><li><a href="../tags/publish" class="internal tag-link">publish</a></li></ul></div></div><article class="popover-hint"><h1 id="prototyping-with-ai">Prototyping with AI<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#prototyping-with-ai" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>A prototype is a partial version of a product, system or process that lets you <strong>try an idea while you can still change your mind</strong>. If a save times out, a clickable mockup can show whether someone knows what to do next. To learn whether pressing <strong>Retry</strong> creates a duplicate, try the write against a test database and simulate losing the reply.</p>
+<p>AI can turn the same story into alternative screens, sample data or a program that replays events against different designs. The risk is that the demo, the data and the tests all share one mistaken assumption. Bring <strong>one example where two plausible solutions give different answers</strong>.</p>
+<p><strong>Give the agent a question, a comparison and a reason to stop.</strong> Make the part you’re testing realistic. Label anything you simulate.</p>
+<h2 id="what-does-ai-change">What does AI change?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-does-ai-change" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>An agent can put several ideas in front of you while the choice is still open. In a <a href="https://publikationen.bibliothek.kit.edu/1000181332/159479829" class="external">study of interface design<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, reviewers rated AI-assisted screens as more consistent with the supplied user stories. The results for intuitive interaction were inconclusive. In <a href="https://arxiv.org/html/2507.21012v1" class="external">one team’s traffic filter prototype<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, the tools reproduced how the filters looked but missed how they worked.</p>
+<p>That distinction changes what to ask for. If the question is whether a filter makes sense, ask the agent to build a small working example. Give someone a task that requires combining two filters and clearing one. Watch what they expect to stay on screen.</p>
+<h2 id="where-prototyping-fits-in-the-sdlc">Where prototyping fits in the SDLC<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#where-prototyping-fits-in-the-sdlc" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Prototype when the answer could change a decision that would be expensive to undo. Early in the software development lifecycle (SDLC), you can still drop the feature. During design you can change a shared interface before others depend on it. During delivery you can still change how you detect or recover from failure. <a href="https://www.gov.uk/service-manual/design/making-prototypes" class="external">GOV.UK’s service guide<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> recommends prototyping improvements to live services too.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Where</th><th>Decision</th><th>AI-assisted experiment</th><th>Evidence to keep</th></tr></thead><tbody><tr><td>Discovery and planning</td><td>Is the job worth automating?</td><td>Have AI draft a daily brief. Check it and try it manually alongside today’s method.</td><td>Repeat use, action taken and effort including correction. The manual version may suffice.</td></tr><tr><td>Requirements and scope</td><td>What counts as a retry?</td><td>Show two timelines. One repeats a request after a lost reply. The other saves identical text twice deliberately.</td><td>Have each owner predict the records. Keep agreed examples and flag disagreements.</td></tr><tr><td>Interaction design</td><td>Can someone recover unaided?</td><td>Make clickable versions offering a status lookup or a retry. Simulate a timeout.</td><td>An intended user’s first action, explanation and result.</td></tr><tr><td>Architecture</td><td>Can we prevent duplicate saves without losing intentional ones?</td><td>Drop the reply after a real commit in a test database. Replay the request.</td><td>Stored rows after a retry and after a distinct save.</td></tr><tr><td>Implementation</td><td>Does the client preserve the request ID?</td><td>Connect one action through the client, API and store. Trace a retry across all three.</td><td>Where the ID changes or disappears. Keep the agreed interface.</td></tr><tr><td>Verification</td><td>Would the check catch a lost save?</td><td>On a copy, make titles unique. Compare checking the reply with checking stored rows.</td><td>An assertion that fails for the intended reason and passes again after restoration.</td></tr><tr><td>Release</td><td>Which version can we roll back to?</td><td>Script an upgrade, a new-format write and a downgrade in a representative test environment.</td><td>Which older readers can still use the data and where to stop rollout.</td></tr><tr><td>Operations</td><td>Would we notice a lost save?</td><td>Try a proposed alert on a sanitised incident, a healthy retry and missing telemetry.</td><td>Missed failures, false alarms and when the result is unknown.</td></tr><tr><td>Maintenance</td><td>Can we replace an old component?</td><td>Replay the same inputs through both versions offline. Group differences by behaviour.</td><td>Cases to preserve, deliberate changes and old bugs to retire.</td></tr></tbody></table></div>
+<p><strong>The purpose changes over time.</strong> Designing a new alert and trying alternative rules on past incidents is prototyping. Rerunning the agreed checks on every change is verification. Exposing a new version to a small share of real traffic is a <a href="https://sre.google/workbook/canarying-releases/" class="external">canary release<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>. It needs the usual production controls.</p>
+<h3 id="how-a-storage-experiment-can-change-the-requirements">How a storage experiment can change the requirements<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-a-storage-experiment-can-change-the-requirements" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>In a local experiment, a script saved a fictional draft titled <em>Field notes</em> to a temporary SQLite database. It ignored the reply after the commit, then sent the same title again. A retry reused the original request ID. A deliberate second save used a new ID.</p>
+<p>Each test started with an empty database. The script used <code>INSERT … ON CONFLICT DO NOTHING</code> and returned <code>saved</code> even when the database skipped the insert. Reopening the database showed the difference.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>What has to be unique?</th><th style="text-align:right;">One save retried after a lost reply</th><th style="text-align:right;">Two intentional saves with the same title</th></tr></thead><tbody><tr><td>Nothing</td><td style="text-align:right;">2 records, a duplicate</td><td style="text-align:right;">2 records</td></tr><tr><td>Title</td><td style="text-align:right;">1 record</td><td style="text-align:right;">1 record, a lost save</td></tr><tr><td>Request ID</td><td style="text-align:right;">1 record</td><td style="text-align:right;">2 records</td></tr></tbody></table></div>
+<p>Making the request ID unique passed both examples. The exercise then tried the <strong>same ID with an edited title</strong>. The caller got <code>saved</code>, but the database kept the old title. Should the server reject that mismatch or return the original result? The experiment revealed a decision the original requirement left open. It tested storage behaviour only. The client, concurrent requests and deployment need separate checks.</p>
+<p>At release time the stored rows can answer a different question. If today’s version changes how it stores drafts, can yesterday’s version still open them after a rollback? <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/" class="external">AWS describes how to rehearse that change<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>.</p>
+<h2 id="choose-the-smallest-useful-test">Choose the smallest useful test<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#choose-the-smallest-useful-test" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>If the problem is unclear, watch someone do the job today. Choose the <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works" class="external">assumption that would cost the most to get wrong<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>. Say what would change your mind. <em>“I’ll use the simpler rule unless it hides a note that needs review.”</em> Skip the prototype if a log, a conversation or a small reversible fix with a clear test settles it.</p>
+<ul>
+<li><strong>Explore a workflow.</strong> A <em>horizontal prototype</em> covers several steps with simulated services. For a <a href="https://www.nngroup.com/articles/wizard-of-oz/" class="external">Wizard of Oz test<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, a person supplies responses behind a mock interface. Give someone the task without naming the control. Observe wrong turns and help needed. Automation quality and cost remain unknown.</li>
+<li><strong>Test feasibility.</strong> A <a href="https://www.mountaingoatsoftware.com/agile/what-are-agile-spikes" class="external">spike<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> limits the time spent investigating a question. Its proof of concept might run a slow query on representative data. A <em>vertical prototype</em> follows one operation through the layers that must work together. A sketch may settle a label. For responsiveness, try the interaction on the target device.</li>
+<li><strong>Agree on scope.</strong> Get predictions before a demo, then write down where they differed. <a href="https://www.uber.com/us/en/blog/ai-prototyping/" class="external">Uber’s account<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> describes how showing a merchant a familiar catalogue prompted specific feedback. Teams still documented scope and trade-offs. A persuasive demo alone tells you little about repeat use.</li>
+<li><strong>Choose what to retain.</strong> A <em>throwaway</em> prototype leaves a finding and an example. An <em>evolutionary</em> prototype starts with a small working slice that meets the project’s engineering standards. A minimum viable product (MVP) can test demand. If real people rely on it, plan for support and recovery.</li>
+</ul>
+<p>For a reversible interaction that is hard to describe, try alternatives first. For a shared API, stored format or irreversible action, establish constraints and affected parties first. Then prototype the uncertain part in isolation. See the <a href="../ai/agentic-sdlc-guide" class="internal alias" data-slug="ai/agentic-sdlc-guide">enterprise guide</a> for a proposed team approval policy.</p>
+<h2 id="working-with-a-coding-agent">Working with a coding agent<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#working-with-a-coding-agent" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><strong>Bring an independent check.</strong> Use an existing rule, a user observation or your own worked example. Ask the agent which choices it would otherwise guess. Resolve any that would change the result. See <a href="../ai/oracle-problem-verification" class="internal alias" data-slug="ai/oracle-problem-verification">how a test can repeat the implementation’s mistake</a>.</li>
+<li><strong>Explore broadly, then compare carefully.</strong> When the design is open, sketch your own idea and ask for alternatives that change how the task works, such as a filter form versus narrowing a live list. Compare them before polishing. Once you want to know <em>why</em> something helped, vary one thing and hold the task and data fixed.</li>
+<li><strong>Specify behaviour as well as appearance.</strong> Supply the relevant components, a sketch, realistic sample records and what should happen after each action. In the <a href="https://arxiv.org/html/2507.21012v1" class="external">traffic filter case study<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, giving the tools a data schema helped the team explore new interactions.</li>
+<li><strong>Restrict access in the environment.</strong> Use a disposable workspace, fictional records by default and a private preview. Keep production credentials and deployment access out. Disable real sends, purchases and writes to live systems. Follow <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html" class="external">OWASP’s guidance on isolating coding agents<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>.</li>
+<li><strong>Run the task and one likely failure.</strong> Ask for a way to start, reset and replay the prototype. Check the resulting state before a user session. A broken button can make a good design look unusable. Save the working version before iterating.</li>
+</ol>
+<p>Describe a failure so the agent can reproduce it. <em>“Use three events. A and B happen on Monday in different towns. C happens on Tuesday in A’s town. I filtered to Monday and A’s town, then cleared the town. I got A, B and C. I expected just A and B.”</em> If each fix breaks something else, return to the last working version and isolate the problem.</p>
+<h3 id="reusable-prompt">Reusable prompt<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#reusable-prompt" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>I need to decide [choice] for [person doing a task]. Today they [workaround].</span></span>
+<span data-line><span>I would change my mind if [observable result]. Compare against [baseline].</span></span>
+<span data-line><span>Use [example or rule] and include [difficult case]. Keep [constraint] fixed.</span></span>
+<span data-line> </span>
+<span data-line><span>Before building, say what has to work, what you can fake and what this</span></span>
+<span data-line><span>experiment cannot tell us. Flag assumptions that would change the answer.</span></span>
+<span data-line><span>If a simpler check settles it, run that instead.</span></span>
+<span data-line> </span>
+<span data-line><span>Work only in [allowed environment] with [allowed data]. Build just the</span></span>
+<span data-line><span>path needed for the comparison. Keep the baseline and criteria unchanged.</span></span>
+<span data-line><span>Stop at [limit]. Show the inputs, observed outcomes, anything you couldn’t</span></span>
+<span data-line><span>test and how to repeat the run. Leave the decision to me.</span></span></code></pre></figure>
+<p>For exploration, the limit might be “show two different ways to finish the task.” For a rule that must always hold, one reproducible counterexample settles it. Testing more cases can tell you how many people or records the mistake affects.</p>
+<h2 id="worked-example--can-a-review-queue-use-just-the-edit-date">Worked example — can a review queue use just the edit date?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#worked-example--can-a-review-queue-use-just-the-edit-date" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>A review queue tells a writer which notes need their facts checked again. Could the queue use the date of the last edit and ignore when someone checked the sources? <strong>Both versions had to flag exactly the same notes.</strong></p>
+<p>The existing checker skips notes marked <code>parked</code> or <code>snapshot</code>. A note with an explicit <code>review_by</code> date is due once that date has passed. Otherwise, a <code>time-sensitive</code> note is due after more than 60 days. The checker measures age from <code>verified</code> when available and falls back to <code>updated</code>. A copy edit changes only <code>updated</code>. The shortcut used <code>updated</code> for every age check.</p>
+<p>Both tests used 18 December 2026 as the reference date.</p>
+<ul>
+<li><strong>Three fictional notes.</strong> Each carried the <code>time-sensitive</code> tag and had no deadline. Both versions flagged a note edited and verified on 1 September and skipped one edited and verified on 17 December. The third note was verified on 1 September but edited on 17 December. Only the existing checker flagged it.</li>
+<li><strong>A fixed collection of 603 Markdown files.</strong> The checker ran twice, first on the original metadata and then on a copy with <code>verified</code> removed. The date, deadlines and exemptions stayed fixed. The comparison checked for both missing and extra notes by filename.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Rule</th><th style="text-align:right;">Due by age</th><th style="text-align:right;">Due by explicit date</th><th style="text-align:right;">Total due</th></tr></thead><tbody><tr><td>Existing checker</td><td style="text-align:right;">26</td><td style="text-align:right;">14</td><td style="text-align:right;">40</td></tr><tr><td>Edit date for the age check</td><td style="text-align:right;">14</td><td style="text-align:right;">14</td><td style="text-align:right;">28</td></tr></tbody></table></div>
+<p><strong>The shortcut missed 12 of 40 due notes and added none.</strong> Two of the missing notes recorded 2026-06-19 under <code>verified</code> and 2026-11-01 under <code>updated</code>. That is 182 days since verification and only 47 since the edit.</p>
+<p>The third fictional note alone rules out the shortcut. The larger test tells us how often it failed in this particular collection. A separate calculation using the original dates confirmed both lists.</p>
+<h3 id="would-a-reader-understand-why-a-recently-edited-note-is-due">Would a reader understand why a recently edited note is due?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#would-a-reader-understand-why-a-recently-edited-note-is-due" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>The next question calls for a different prototype. This brief produced a disposable interface.</p>
+<blockquote>
+<p>Make two local, read-only views of the same fictional review queue. Include a note edited yesterday and last checked several months ago. In A, label the dates “Updated” and “Verified.” In B, change just those labels to “Text edited” and “Sources checked.” Keep the dates, order, controls and styling identical. Let me open a note, go back and reset. Skip accounts, storage and sync.</p>
+</blockquote>
+<p><strong>What the browser test established.</strong> Both versions showed the same four fictional notes offline. At three window widths, switching labels left the dates in the same positions. Opening a note, returning by keyboard and resetting worked. <strong>No reader took the test.</strong></p>
+<p><strong>What to ask a reader.</strong> <em>“You worked on this note yesterday. Why is it in the queue, and what, if anything, do you still need to do?”</em> Record the first action and explanation before helping. A correct click can hide a misunderstanding. If someone sees both versions, they may have learned the answer on the first attempt.</p>
+<p>For a personal tool, try the prototype on your next real task and compare it with your usual method.</p>
+<h3 id="can-an-unchanged-file-still-change-the-queue">Can an unchanged file still change the queue?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#can-an-unchanged-file-still-change-the-queue" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>This question can arise during implementation, long after choosing a screen. Suppose the queue must be correct <strong>when refreshed</strong>. Can it reuse the last list until a file changes?</p>
+<p>The experiment kept the 603 files unchanged, saved the 18 December result and advanced only the reference date. A fresh run of the checker on each of 31 simulated dates supplied the expected list and the explanation for each entry. No live app or user was involved.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Simulated refresh</th><th style="text-align:right;">Due on a fresh calculation</th><th style="text-align:right;">Missing from the saved list</th><th style="text-align:right;">Outdated age labels on the 40 saved rows</th></tr></thead><tbody><tr><td>18 Dec 2026</td><td style="text-align:right;">40</td><td style="text-align:right;">0</td><td style="text-align:right;">0</td></tr><tr><td>19 Dec 2026</td><td style="text-align:right;">40</td><td style="text-align:right;">0</td><td style="text-align:right;">40</td></tr><tr><td>22 Dec 2026</td><td style="text-align:right;">41</td><td style="text-align:right;">1</td><td style="text-align:right;">40</td></tr><tr><td>17 Jan 2027</td><td style="text-align:right;">70</td><td style="text-align:right;">30</td><td style="text-align:right;">40</td></tr></tbody></table></div>
+<p><strong>A test that only counted rows would have passed on 19 December.</strong> Reusing just the parsed metadata and applying the rules for the refresh date matched the fresh result on every date. A separate calculation of each note’s first eligible date confirmed the membership sets. This rules out caching the entire result until an edit. It leaves open whether caching saves enough time to bother.</p>
+<p><strong>What to take into delivery.</strong> A tiny regression case suffices. Give three fictional notes review deadlines of 17, 18 and 20 December. On the 18th only the first is overdue, by one day. Refresh on the 19th without editing. The first is now two days overdue, the second is one day overdue and the third is still absent. A separate product question remains about what a screen left open overnight should do before refresh.</p>
+<h2 id="when-ai-is-also-the-feature">When AI is also the feature<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#when-ai-is-also-the-feature" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>If a model suggests which note to review first, test two independent questions. <a href="https://arxiv.org/abs/2402.17721" class="external">Hari Subramonyam and colleagues<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (2025 revision) observed the risk of overfitting to examples in design studies with 39 industry professionals.</p>
+<ul>
+<li><strong>Can the reader recover?</strong> Script a convincing but wrong recommendation. Watch whether the reader notices the date conflict, inspects the evidence and overrides the ranking. A scripted mistake lets everyone encounter the same failure.</li>
+<li><strong>Does the model help?</strong> Hold back examples you didn’t use to tune the prompt. Have a person mark the important notes independently. Compare the actual model with the simple rule. Which puts more of those notes in the first few results at the same reading budget? Run the same inputs more than once and keep failed attempts. Record the model, prompt, inputs, serious misses, correction time, latency and cost.</li>
+</ul>
+<p>If the simple ordering works as well, keep it. If the model earns its place, keep the difficult examples and rerun them whenever the prompt or model changes.</p>
+<h2 id="what-survives-the-prototype">What survives the prototype?<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-survives-the-prototype" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Keep the finding and choose what happens next.</p>
+<ul>
+<li><strong>Drop</strong> the idea when the current method wins or a counterexample rules it out. Keep the decisive example and retire the demo.</li>
+<li><strong>Learn more</strong> when the result is inconclusive. Name the missing observation. An agent acting as a user can suggest problems. If no intended user tried it, leave usability open.</li>
+<li><strong>Build</strong> when the evidence justifies the cost. Carry a failing example, a case that must still work and the remaining uncertainty into the change record. Rerun both examples on the current code before editing. Check any retained code for correctness, security, accessibility, integration and recovery. If a new question emerges, take just that question back to discovery.</li>
+</ul>
+<p>A handoff can be brief. <em>“Use the verification date when available. Edit dates alone hid 12 of 40 due notes in the sample. We still need to see whether a reader can explain why a recently edited note appears.”</em></p>
+<p><strong>Was it worth doing?</strong> Write down what you would have done beforehand, what changed and what you now know. Count setup, review, correction and rework alongside generation time. If the experiment confirmed your choice, identify which credible failure it ruled out. If you cannot name one, try a smaller check next time.</p>
+<h2 id="sources-and-limits">Sources and limits<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#sources-and-limits" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Last verified 2026-12-21. The lifecycle table is a practical synthesis of selected studies and engineering reports. They leave open whether starting with an AI prototype or a written specification produces better requirements or less rework across a project.</p>
+<h3 id="purpose-and-timing">Purpose and timing<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#purpose-and-timing" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>Stephanie Houde and Charles Hill, <a href="https://hci.stanford.edu/courses/cs294h/2006/readings/houde-prototypes-97.pdf" class="external">What Do Prototypes Prototype?<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>Handbook of Human-Computer Interaction</em> (1997). A product’s role in someone’s life, the interaction and the implementation can be explored separately or together.</li>
+<li>Elizabeth Bjarnason, Franz Lang and Alexander Mjöberg, <a href="https://link.springer.com/article/10.1007/s10664-023-10331-w" class="external">An empirically based model of software prototyping<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>Empirical Software Engineering</em> (2023). Drawing on 33 studies and 12 companies, the authors distinguish purpose, scope, medium, use and exploration strategy. They do not rank their payoff.</li>
+<li>Barry Boehm, Terence Gray and Thomas Seewaldt, <a href="https://ieeexplore.ieee.org/abstract/document/5010238/" class="external">Prototyping Versus Specifying<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>IEEE Transactions on Software Engineering</em> (1984). Seven teams of graduate students built the same small application. Prototyped versions rated higher for ease of use. Versions built from specifications were easier to integrate. Team sizes differed and the experiment predates AI coding.</li>
+<li>Aayush Agrawal and Akanksha Sharma, <a href="https://www.uber.com/us/en/blog/ai-prototyping/" class="external">AI Prototyping Is Changing How We Build Products at Uber<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (2026). A first-hand account of clarifying scope with merchants and colleagues. No controlled comparison.</li>
+<li><strong>What to build first.</strong> The GOV.UK Service Manual covers <a href="https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works" class="external">testing risky assumptions<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (2016), <a href="https://www.gov.uk/service-manual/design/making-prototypes" class="external">making prototypes<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (2016) and <a href="https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing" class="external">observing someone trying a task<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (2017). These are practice guides.</li>
+</ul>
+<h3 id="what-ai-changes-and-what-the-studies-measured">What AI changes and what the studies measured<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#what-ai-changes-and-what-the-studies-measured" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>From stories to interfaces.</strong> Felix Kretzer and colleagues, <a href="https://publikationen.bibliothek.kit.edu/1000181332/159479829" class="external">Closing the Loop between User Stories and GUI Prototypes<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>CHI</em> (2025), Table 2 and Figure 12. The randomised lab study analysed 40 of 46 participants. Reviewers rated screens made with AI component suggestions higher for consistency with supplied user stories. The difference in ratings for intuitive interaction was inconclusive. The assistant repeatedly suggested a bookmark icon for “save for later”, an example of how alternatives can converge on the same idea.</li>
+<li><strong>Exploring alternatives.</strong> Steven Dow and colleagues, <a href="https://hci.cs.stanford.edu/publications/paper.php?id=153" class="external">Parallel Prototyping Leads to Better Design Results, More Divergence, and Increased Self-Efficacy<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>ACM TOCHI</em> (2010). Participants who made several web ads before critique produced more varied designs and better click-through results. Samangi Wadinambiarachchi and colleagues, <a href="https://qiushi-zhou.github.io/PDF/CHI-2024-AI.pdf" class="external">The Effects of Generative AI on Design Fixation and Divergent Thinking<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>CHI</em> (2024). In an avatar sketching task, image generation increased fixation on a supplied example. Neither study establishes an ideal number of software variants.</li>
+<li><strong>Speed.</strong> Remy Stewart and colleagues at Figma, <a href="https://arxiv.org/html/2609.26725v1" class="external">Does AI Save Time on Product Design?<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, preprint (2026), §4.2. In a randomised study of 50 designers and 50 product managers, the authors estimated about 20% shorter times with Figma Make among those who finished, giving each task equal weight. Participants were matching supplied designs. The study leaves product discovery and downstream rework open.</li>
+<li><strong>Interaction design.</strong> Tianyi Li, Tanay Maheshwari and Alex Voelker, <a href="https://arxiv.org/html/2507.21012v1" class="external">User-Centered Design with AI in the Loop<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>ACM Collective Intelligence</em> (2025), §3.4. The traffic filters above came from one project. The team’s understanding also evolved between prototypes.</li>
+<li><strong>Moving to real code.</strong> Jie Li and colleagues, <a href="https://ir.cwi.nl/pub/36701/36701.pdf" class="external">Vibe Coding in Product Teams<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>CHIWORK</em> (2026), §4.3. Interviews with 22 team members surfaced integration and deployment problems alongside reports of rapid iteration.</li>
+<li><strong>Code reuse.</strong> Moritz Mock and Barbara Russo, <a href="https://link.springer.com/article/10.1007/s10664-026-10950-z" class="external">Vibe Coding<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>Empirical Software Engineering</em> (2026), §5.1. In exploratory runs, the agent produced more complex solutions. The same tests covered a smaller share of their branches than in the human workflows.</li>
+<li><strong>Simulated users.</strong> Eduard Kuric, Peter Demcak and Matus Krajcovic, <a href="https://arxiv.org/html/2605.18302v1" class="external">What Would GPT Click<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, preprint (2026), §§3–4. Across 45 first-click tasks the GPT-4.1 baseline matched the most popular human target on 71% of tasks, yet click distributions differed significantly on 53%. These are separate measures on static designs.</li>
+<li><strong>Testing an AI feature.</strong> Matthew Hong and colleagues, <a href="https://www.microsoft.com/en-us/research/publication/planning-for-natural-language-failures-with-the-ai-playbook/" class="external">Planning for Natural Language Failures with the AI Playbook<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>CHI</em> (2021), on designing for failure. Anthropic, <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" class="external">Demystifying evals for AI agents<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (2026), gives engineering guidance on repeated trials and inspecting final state.</li>
+<li><strong>Testing generated code.</strong> Simon Willison’s <a href="https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/" class="external">Agentic manual testing<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> gives practical examples of exercising a running program alongside its automated tests.</li>
+</ul>
+<h3 id="engineering-beyond-the-interface">Engineering beyond the interface<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#engineering-beyond-the-interface" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>Rick Kazman, <a href="https://www.sei.cmu.edu/blog/prototyping-for-developing-big-data-systems/" class="external">Prototyping for Developing Big Data Systems<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, Carnegie Mellon Software Engineering Institute (2016). Selective feasibility tests and early integration through a working skeleton, drawn from data systems.</li>
+<li><a href="https://engineering.fb.com/2025/09/30/security/llms-are-the-key-to-mutation-testing-and-better-compliance/" class="external">Meta Engineering on mutation testing<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (2025) describes using models to create targeted mistakes and tests. Detecting a chosen fault still leaves open whether the team chose the right fault.</li>
+<li>Runxiang Cheng and colleagues, <a href="https://arxiv.org/html/2502.01821v2" class="external">Agentic Bug Reproduction for Effective Automated Program Repair at Google<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> (2025), §6.1. On 80 internal bugs, their agent produced a plausible reproducing test for 28% and a test judged valid by inspection for 25%. A candidate test needs checking against the actual failure.</li>
+<li>Sandeep Pokkunuri, <a href="https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/" class="external">Ensuring rollback safety during deployments<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, AWS (2019), and Jess Frame and colleagues, <a href="https://sre.google/workbook/monitoring/" class="external">Monitoring<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, <em>The Site Reliability Workbook</em> (2018). Mixed-version rehearsals and synthetic alert tests are established engineering examples. Using a coding agent to prepare them is a suggestion here.</li>
+<li>Jesse Toth, <a href="https://github.blog/developer-skills/application-development/scientist/" class="external">Scientist<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>, GitHub (2016, updated 2020). GitHub compared old and new results while returning the original answer. Toth warns against using the technique for operations with side effects.</li>
+</ul>
+<h2 id="related">Related<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../general/solo-ideation" class="internal alias" data-slug="general/solo-ideation">Solo ideation</a> for ways to come up with alternatives before the first working demo shapes your thinking.</li>
+<li><a href="../ai/clause-loop" class="internal alias" data-slug="ai/clause-loop">Clause Loop</a> for a more formal record of the question and the finding. Its prototype profile lets the experiment end without committing to the implementation.</li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-content" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="toc-content"><ul id="vjckl9" class="overflow"><li class="depth-0"><a href="#what-does-ai-change" data-for="what-does-ai-change">What does AI change?</a></li><li class="depth-0"><a href="#where-prototyping-fits-in-the-sdlc" data-for="where-prototyping-fits-in-the-sdlc">Where prototyping fits in the SDLC</a></li><li class="depth-1"><a href="#how-a-storage-experiment-can-change-the-requirements" data-for="how-a-storage-experiment-can-change-the-requirements">How a storage experiment can change the requirements</a></li><li class="depth-0"><a href="#choose-the-smallest-useful-test" data-for="choose-the-smallest-useful-test">Choose the smallest useful test</a></li><li class="depth-0"><a href="#working-with-a-coding-agent" data-for="working-with-a-coding-agent">Working with a coding agent</a></li><li class="depth-1"><a href="#reusable-prompt" data-for="reusable-prompt">Reusable prompt</a></li><li class="depth-0"><a href="#worked-example--can-a-review-queue-use-just-the-edit-date" data-for="worked-example--can-a-review-queue-use-just-the-edit-date">Worked example — can a review queue use just the edit date?</a></li><li class="depth-1"><a href="#would-a-reader-understand-why-a-recently-edited-note-is-due" data-for="would-a-reader-understand-why-a-recently-edited-note-is-due">Would a reader understand why a recently edited note is due?</a></li><li class="depth-1"><a href="#can-an-unchanged-file-still-change-the-queue" data-for="can-an-unchanged-file-still-change-the-queue">Can an unchanged file still change the queue?</a></li><li class="depth-0"><a href="#when-ai-is-also-the-feature" data-for="when-ai-is-also-the-feature">When AI is also the feature</a></li><li class="depth-0"><a href="#what-survives-the-prototype" data-for="what-survives-the-prototype">What survives the prototype?</a></li><li class="depth-0"><a href="#sources-and-limits" data-for="sources-and-limits">Sources and limits</a></li><li class="depth-1"><a href="#purpose-and-timing" data-for="purpose-and-timing">Purpose and timing</a></li><li class="depth-1"><a href="#what-ai-changes-and-what-the-studies-measured" data-for="what-ai-changes-and-what-the-studies-measured">What AI changes and what the studies measured</a></li><li class="depth-1"><a href="#engineering-beyond-the-interface" data-for="engineering-beyond-the-interface">Engineering beyond the interface</a></li><li class="depth-0"><a href="#related" data-for="related">Related</a></li><li class="overflow-end"></li></ul></div></div><div class="backlinks"><h3>Backlinks</h3><ul id="n9ipko" class="overflow"><li><a href="../ai/" class="internal">AI — Index</a></li><li class="overflow-end"></li></ul></div><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.4.1</a> © 2026</p><ul><li><a href="https://github.com/oxzo/brains">source</a></li><li><a href="/brains-site/index.xml">rss</a></li></ul></footer></div></div></body><script type="application/javascript">function o(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.classList.contains("is-collapsed")?this.scrollHeight:t.scrollHeight;t.style.maxHeight=e+"px";let c=t,l=t.parentElement;for(;l;){if(!l.classList.contains("callout"))return;let i=l.classList.contains("is-collapsed")?l.scrollHeight:l.scrollHeight+c.scrollHeight;l.style.maxHeight=i+"px",c=l,l=l.parentElement}}function n(){let t=document.getElementsByClassName("callout is-collapsible");for(let s of t){let e=s.firstElementChild;if(!e)continue;e.addEventListener("click",o),window.addCleanup(()=>e.removeEventListener("click",o));let l=s.classList.contains("is-collapsed")?e.scrollHeight:s.scrollHeight;s.style.maxHeight=l+"px"}}document.addEventListener("nav",n);
+</script><script type="module">function f(i,e){if(!i)return;function r(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function t(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}i?.addEventListener("click",r),window.addCleanup(()=>i?.removeEventListener("click",r)),document.addEventListener("keydown",t),window.addCleanup(()=>document.removeEventListener("keydown",t))}function y(i){for(;i.firstChild;)i.removeChild(i.firstChild)}var h=class{constructor(e,r){this.container=e;this.content=r;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),r=this.onMouseMove.bind(this),t=this.onMouseUp.bind(this),o=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",r),document.addEventListener("mouseup",t),window.addEventListener("resize",o),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",r),()=>document.removeEventListener("mouseup",t),()=>window.removeEventListener("resize",o))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let r=this.createButton("+",()=>this.zoom(.1)),t=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(t),e.appendChild(o),e.appendChild(r),this.container.appendChild(e)}createButton(e,r){let t=document.createElement("button");return t.textContent=e,t.className="mermaid-control-button",t.addEventListener("click",r),window.addCleanup(()=>t.removeEventListener("click",r)),t}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}zoom(e){let r=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),t=this.content.getBoundingClientRect(),o=t.width/2,n=t.height/2,c=r-this.scale;this.currentPan.x-=o*c,this.currentPan.y-=n*c,this.scale=r,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){this.scale=1;let e=this.content.querySelector("svg");this.currentPan={x:e.getBoundingClientRect().width/2,y:e.getBoundingClientRect().height/2},this.updateTransform()}},C=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],E;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;E||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let r=E.default,t=new WeakMap;for(let n of e)t.set(n,n.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let a=t.get(s);a&&(s.innerHTML=a)}let n=C.reduce((s,a)=>(s[a]=window.getComputedStyle(document.documentElement).getPropertyValue(a),s),{}),c=document.documentElement.getAttribute("saved-theme")==="dark";r.initialize({startOnLoad:!1,securityLevel:"loose",theme:c?"dark":"base",themeVariables:{fontFamily:n["--codeFont"],primaryColor:n["--light"],primaryTextColor:n["--darkgray"],primaryBorderColor:n["--tertiary"],lineColor:n["--darkgray"],secondaryColor:n["--secondary"],tertiaryColor:n["--tertiary"],clusterBkg:n["--light"],edgeLabelBackground:n["--highlight"]}}),await r.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let n=0;n<e.length;n++){let v=function(){let g=l.querySelector("#mermaid-space"),m=l.querySelector(".mermaid-content");if(!m)return;y(m);let w=c.querySelector("svg").cloneNode(!0);m.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new h(g,m)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},c=e[n],s=c.parentElement,a=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(a),L=a.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),f(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript"></script><script src="../postscript.be166356.js" type="module"></script></html>
